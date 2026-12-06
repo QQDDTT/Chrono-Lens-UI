@@ -1,0 +1,475 @@
+/**
+ * Optic-Resonance 设计令牌 (CSS Custom Properties v1.3.0)
+ * 跨项目直接引用基准：专注于 UI 空间布局拓扑、五维明暗色域、精密字体排印、X-Y-Z 三轴动态连续性、无障碍与数据可视化
+ */
+
+:root {
+  /* ================= 0. 跨工程统一动态语义主题槽位 (Semantic Theme Mapping Slots) ================= */
+  /* 默认映射：S1 日光白瓷态 (Daylight Porcelain) */
+  --optic-bg: var(--optic-porcelain-bg);
+  --optic-bg-gradient: var(--optic-porcelain-bg-gradient);
+  --optic-surface: var(--optic-porcelain-surface);
+  --optic-surface-hover: var(--optic-porcelain-surface-hover);
+  --optic-border: var(--optic-porcelain-border);
+  --optic-text-primary: var(--optic-porcelain-text);
+  --optic-text-secondary: var(--optic-porcelain-text-secondary);
+  --optic-text-tertiary: var(--optic-porcelain-text-tertiary);
+  --optic-text-muted: var(--optic-porcelain-text-muted);
+
+  /* ================= 1. 五维明暗色域与可读性对比度系统 (5-Spectrum Chromatic & Luminance) ================= */
+  /* S1: 日光白瓷浅色态 (Daylight Porcelain - 现代 SaaS / 法务 / 通用工作台默认首选) */
+  --optic-porcelain-bg: #f8fafc;
+  --optic-porcelain-bg-gradient: linear-gradient(180deg, #ffffff 0%, #f8fafc 55%, #f1f5f9 100%);
+  --optic-porcelain-surface: rgba(255, 255, 255, 0.88);
+  --optic-porcelain-surface-hover: rgba(15, 23, 42, 0.06);
+  --optic-porcelain-border: rgba(15, 23, 42, 0.08);
+  --optic-porcelain-text: #0f172a;
+  --optic-porcelain-text-secondary: rgba(15, 23, 42, 0.76);
+  --optic-porcelain-text-tertiary: rgba(15, 23, 42, 0.58);
+  --optic-porcelain-text-muted: rgba(15, 23, 42, 0.40);
+
+  /* S2: 美术馆微暖素白态 (Warm Gallery - 策展 / 品牌门户 / 人文画廊) */
+  --optic-gallery-bg: #f6f5f1;
+  --optic-gallery-bg-gradient: radial-gradient(circle at 50% 20%, #faf9f6 0%, #f4f2ec 60%, #eae6dc 100%);
+  --optic-gallery-surface: rgba(255, 255, 255, 0.82);
+  --optic-gallery-surface-hover: rgba(21, 24, 30, 0.06);
+  --optic-gallery-border: rgba(21, 24, 30, 0.08);
+  --optic-gallery-text: #15181e;
+  --optic-gallery-text-secondary: rgba(21, 24, 30, 0.76);
+  --optic-gallery-text-tertiary: rgba(21, 24, 30, 0.58);
+  --optic-gallery-text-muted: rgba(21, 24, 30, 0.40);
+
+  /* S3: 温润羊皮暖砂态 (Warm Parchment - 深度长文阅读 / 学术研究 / 知识库) */
+  --optic-parchment-bg: #f3efe6;
+  --optic-parchment-bg-gradient: linear-gradient(180deg, #faf7f0 0%, #f3efe6 100%);
+  --optic-parchment-surface: rgba(250, 247, 240, 0.86);
+  --optic-parchment-surface-hover: rgba(28, 25, 23, 0.06);
+  --optic-parchment-border: rgba(28, 25, 23, 0.09);
+  --optic-parchment-text: #1c1917;
+  --optic-parchment-text-secondary: rgba(28, 25, 23, 0.78);
+  --optic-parchment-text-tertiary: rgba(28, 25, 23, 0.58);
+  --optic-parchment-text-muted: rgba(28, 25, 23, 0.40);
+
+  /* S4: 北欧雾灰岩板态 (Nordic Slate - 工业控制台 / 亮暗混合分析区) */
+  --optic-slate-bg: #eef2f6;
+  --optic-slate-bg-gradient: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+  --optic-slate-surface: rgba(255, 255, 255, 0.84);
+  --optic-slate-surface-hover: rgba(15, 23, 42, 0.07);
+  --optic-slate-dark-bg: #1e293b;
+  --optic-slate-dark-surface: rgba(51, 65, 85, 0.78);
+  --optic-slate-border: rgba(100, 116, 139, 0.16);
+  --optic-slate-text: #0f172a;
+  --optic-slate-text-secondary: rgba(15, 23, 42, 0.76);
+  --optic-slate-text-tertiary: rgba(15, 23, 42, 0.58);
+  --optic-slate-text-muted: rgba(15, 23, 42, 0.40);
+
+  /* S5: 黑曜深邃暗夜态 (Obsidian Dark - 仅限夜间操盘 / 35mm 放映暗室，严禁无脑滥用) */
+  --optic-obsidian-bg: #0a0c10;
+  --optic-obsidian-bg-gradient: radial-gradient(circle at 50% 0%, #151a23 0%, #0d1015 70%, #08090c 100%);
+  --optic-obsidian-surface: rgba(21, 26, 35, 0.74);
+  --optic-obsidian-surface-hover: rgba(255, 255, 255, 0.08);
+  --optic-obsidian-border: rgba(255, 255, 255, 0.09);
+  --optic-obsidian-text: #f3f4f6;
+  --optic-obsidian-text-secondary: rgba(243, 244, 246, 0.78);
+  --optic-obsidian-text-tertiary: rgba(243, 244, 246, 0.58);
+  --optic-obsidian-text-muted: rgba(243, 244, 246, 0.40);
+
+  /* 基础点缀色与动态语义强调色 (Accent & Semantic Status Colors) */
+  --optic-accent: #0284c7;
+  --optic-success: #10b981;
+  --optic-warning: #f59e0b;
+  --optic-danger: #ef4444;
+  --optic-info: #38bdf8;
+  --optic-cyan: #38bdf8;
+  --optic-purple: #a855f7;
+  --optic-amber: #f59e0b;
+  --optic-emerald: #10b981;
+
+  /* 无障碍键盘焦点环令牌 (WCAG 2.2 Focus Ring) */
+  --optic-focus-ring-width: 2px;
+  --optic-focus-ring-offset: 2px;
+  --optic-focus-ring-color: var(--optic-accent);
+  --optic-focus-ring: var(--optic-focus-ring-width) solid var(--optic-focus-ring-color);
+
+  /* 色盲安全 8 色数据可视化分类色板 (Okabe-Ito Colorblind-Safe Palette) */
+  --optic-viz-1: #0072b2;
+  --optic-viz-2: #e69f00;
+  --optic-viz-3: #009e73;
+  --optic-viz-4: #d55e00;
+  --optic-viz-5: #cc79a7;
+  --optic-viz-6: #56b4e9;
+  --optic-viz-7: #f0e442;
+  --optic-viz-8: #334155;
+
+  /* 漫反射氛围微光 (Ambient Glow) */
+  --optic-glow-warm: 0 0 40px rgba(230, 215, 195, 0.28);
+  --optic-glow-cyan: 0 0 35px rgba(56, 189, 248, 0.22);
+  --optic-glow-purple: 0 0 45px rgba(168, 85, 247, 0.18);
+  --optic-glow-amber: 0 0 35px rgba(245, 158, 11, 0.20);
+  --optic-glow-emerald: 0 0 35px rgba(16, 185, 129, 0.20);
+
+  /* ================= 2. 精密字体排印工程令牌 (Typography & Readability Engineering) ================= */
+  --optic-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --optic-font-serif: "Newsreader", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", serif;
+  --optic-font-mono: "JetBrains Mono", "Fira Code", "SFMono-Regular", Consolas, monospace;
+
+  /* 流体模数字阶 (Fluid Modular Type Scale) */
+  --optic-font-display: clamp(2.0rem, 3.5vw + 1.0rem, 3.5rem);
+  --optic-font-h1: clamp(1.5rem, 2.2vw + 0.8rem, 2.25rem);
+  --optic-font-h2: clamp(1.25rem, 1.5vw + 0.6rem, 1.65rem);
+  --optic-font-h3: clamp(1.0625rem, 0.8vw + 0.75rem, 1.25rem);
+  --optic-font-body: clamp(0.9375rem, 0.25vw + 0.85rem, 1.0625rem);
+  --optic-font-sm: 0.875rem;
+  --optic-font-xs: 0.75rem;
+
+  /* 行高与最佳阅读行宽 (Line-Height & Optimal Measure) */
+  --optic-leading-tight: 1.16;
+  --optic-leading-snug: 1.32;
+  --optic-leading-body: 1.68;      /* 中文多行阅读黄金行高 */
+  --optic-leading-relaxed: 1.80;
+  --optic-measure-optimal: 65ch;   /* 英文/混排最佳行宽上限 */
+  --optic-measure-cjk: 36em;       /* 中文每行 22~36 字最佳阅读行宽上限 */
+
+  /* ================= 3. 空间骨骼间距与布局网格 (4px/8px Grid & Spatial Archetypes) ================= */
+  --optic-space-1: 4px;
+  --optic-space-2: 8px;
+  --optic-space-3: 12px;
+  --optic-space-4: 16px;
+  --optic-space-5: 20px;
+  --optic-space-6: 24px;
+  --optic-space-8: 32px;
+  --optic-space-10: 40px;
+  --optic-space-12: 48px;
+  --optic-space-16: 64px;
+  --optic-space-24: 96px;
+  --optic-split-golden-main: 1.618fr;
+  --optic-split-golden-side: 1fr;
+
+  /* ================= 4. Y 轴渐变延续与边缘羽化遮罩 (Y-Axis Continuity & Gradient Masks) ================= */
+  --optic-mask-y-fade: linear-gradient(to bottom, transparent 0%, #000000 32px, #000000 calc(100% - 32px), transparent 100%);
+  --optic-mask-y-bottom-fade: linear-gradient(to bottom, #000000 0%, #000000 calc(100% - 40px), transparent 100%);
+  --optic-mask-x-fade: linear-gradient(to right, transparent 0%, #000000 32px, #000000 calc(100% - 32px), transparent 100%);
+
+  /* ================= 5. Z 轴立体叠层秩序与遮挡消解 (Z-Axis Layering & Occlusion Scrims) ================= */
+  --optic-z-base: 1;
+  --optic-z-sticky: 20;
+  --optic-z-dropdown: 100;   /* 用户唤醒：下拉菜单 / 气泡浮层 */
+  --optic-z-drawer: 200;     /* 用户唤醒：侧边抽屉栏 / 底部抽屉 / 详情滑出舱 */
+  --optic-z-modal: 300;      /* 顶层门户：全屏推轨暗箱 / 命令面板 */
+  --optic-z-toast: 400;      /* 瞬态通知：非阻断边缘状态胶囊 */
+  --optic-z-scrim: rgba(15, 23, 42, 0.36);       /* Z 轴唤醒时底层背景压暗遮罩 */
+  --optic-z-scrim-light: rgba(248, 250, 252, 0.68);
+
+  /* 空间景深阶梯阴影 (Elevation & Shadows) */
+  --optic-elevation-0: none;
+  --optic-elevation-1: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --optic-elevation-2: 0 20px 40px -10px rgba(15, 23, 42, 0.12), 0 8px 16px -4px rgba(15, 23, 42, 0.08);
+  --optic-elevation-3: 0 35px 80px -15px rgba(15, 23, 42, 0.26), 0 0 0 1px rgba(255, 255, 255, 0.10);
+
+  /* 毛玻璃与景深模糊 (Backdrop Blur) */
+  --optic-blur-sm: blur(8px);
+  --optic-blur-md: blur(16px);
+  --optic-blur-lg: blur(24px);
+
+  /* ================= 6. 物理动效、时序编排与空间动力学 (Physics Motion & Choreography) ================= */
+  /* 6.1 高阶缓动曲线矩阵 (Easing Curves) */
+  --optic-ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);     /* 入场 / 唤醒 / 幻灯片推入：高初速切入 + 渐近尾翼停驻 */
+  --optic-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);          /* 离场 / 收起：干脆加速撤离，归还视网膜焦点 */
+  --optic-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);       /* 同屏对称状态流转、时间线幻灯片平移与形变 */
+  --optic-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);    /* 欠阻尼微回弹：俏皮灵动的弹性果冻感 */
+  --optic-ease-spring-soft: cubic-bezier(0.22, 1.25, 0.36, 1); /* 温润轻回弹：克制优雅的微超调 */
+  --optic-ease-gentle: cubic-bezier(0.25, 0.8, 0.25, 1);     /* 临界阻尼顺滑过渡：零过冲精准归位 */
+  --optic-ease-breath: cubic-bezier(0.4, 0, 0.2, 1);         /* 环境低频驻波：对齐副交感静息呼吸 */
+
+  /* 6.2 感知时间五阶尺度与非对称进出 (Temporal Scales) */
+  --optic-dur-micro: 90ms;       /* 第一阶：瞬态微触与受压下陷 (Michotte 直接因果窗) */
+  --optic-dur-instant: 150ms;    /* 第二阶：微交互状态切换与悬停激发 */
+  --optic-dur-exit: 220ms;       /* 非对称离场：约 0.7x 入场时长，消除拖沓 */
+  --optic-dur-normal: 300ms;     /* 第三阶：标准知觉整合与同屏游标移动 */
+  --optic-dur-enter: 420ms;      /* 非对称入场 / 侧边栏唤醒 / 幻灯片切换 */
+  --optic-dur-spacious: 600ms;   /* 第四阶：跨层级推轨进景与 Y 轴分幕渐变延续 */
+  --optic-dur-portal: 850ms;     /* 沉浸视界门户重构与暗房显影 */
+  --optic-dur-shimmer: 1800ms;   /* 骨架屏 105° 余弦微光掠影周期 */
+  --optic-dur-breath: 4000ms;    /* 第五阶：环境光晕与指示灯静息呼吸周期 */
+
+  /* 6.3 群集时序级联编排 (Choreography & Staggering) */
+  --optic-stagger-micro: 25ms;   /* 高密行情表/日志行快速级联步进 */
+  --optic-stagger-step: 45ms;    /* 标准卡片网格/列表级联步进 */
+  --optic-stagger-spacious: 80ms;/* 艺术画廊展品庄重依序登场步进 */
+  --optic-stagger-cap: 360ms;    /* 群集级联最大累计延迟封顶阈值 */
+
+  /* 6.4 二阶弹簧物理常数与微交互几何增量 (Spring & Kinesthetic Deltas) */
+  --optic-spring-stiffness: 280; /* 标准流体弹簧刚度系数 k */
+  --optic-spring-damping: 22;    /* 标准流体弹簧阻尼系数 c (ζ ≈ 0.78) */
+  --optic-spring-mass: 1;        /* 单位虚拟惯性质量 m */
+  --optic-press-scale: 0.97;     /* 按压态体积微缩比 */
+  --optic-hover-lift: -4px;      /* 悬停态法向浮升位移 */
+  --optic-tilt-max: 6deg;        /* 前庭舒适最大 3D 视差倾角上限 */
+  --optic-perspective-stage: 1200px; /* 标准三维空间透视视距 */
+
+  /* ================= 7. 圆角秩序 (Border Radii) ================= */
+  --optic-radius-sm: 6px;
+  --optic-radius-md: 12px;
+  --optic-radius-lg: 20px;
+  --optic-radius-full: 9999px;
+
+  /* ================= 8. 移动端安全区与视口 (Mobile Safe Area) ================= */
+  --optic-sat: env(safe-area-inset-top, 0px);
+  --optic-sab: env(safe-area-inset-bottom, 0px);
+  --optic-sal: env(safe-area-inset-left, 0px);
+  --optic-sar: env(safe-area-inset-right, 0px);
+  --optic-viewport-height: 100dvh; /* 守护一屏完形，避免无节制纵向延展与工具栏遮挡 */
+
+  /* ================= 9. 自定义滚动条规范 (Custom Scrollbar) ================= */
+  --optic-scrollbar-width: 6px;
+  --optic-scrollbar-thumb: rgba(100, 116, 139, 0.24);
+  --optic-scrollbar-track: transparent;
+}
+
+/* ================= 10. 跨工程统一主题挂载选择器 (Theme Selector Bindings) ================= */
+[data-optic-theme="porcelain"] {
+  --optic-bg: var(--optic-porcelain-bg);
+  --optic-bg-gradient: var(--optic-porcelain-bg-gradient);
+  --optic-surface: var(--optic-porcelain-surface);
+  --optic-surface-hover: var(--optic-porcelain-surface-hover);
+  --optic-border: var(--optic-porcelain-border);
+  --optic-text-primary: var(--optic-porcelain-text);
+  --optic-text-secondary: var(--optic-porcelain-text-secondary);
+  --optic-text-tertiary: var(--optic-porcelain-text-tertiary);
+  --optic-text-muted: var(--optic-porcelain-text-muted);
+}
+
+[data-optic-theme="gallery"] {
+  --optic-bg: var(--optic-gallery-bg);
+  --optic-bg-gradient: var(--optic-gallery-bg-gradient);
+  --optic-surface: var(--optic-gallery-surface);
+  --optic-surface-hover: var(--optic-gallery-surface-hover);
+  --optic-border: var(--optic-gallery-border);
+  --optic-text-primary: var(--optic-gallery-text);
+  --optic-text-secondary: var(--optic-gallery-text-secondary);
+  --optic-text-tertiary: var(--optic-gallery-text-tertiary);
+  --optic-text-muted: var(--optic-gallery-text-muted);
+}
+
+[data-optic-theme="parchment"] {
+  --optic-bg: var(--optic-parchment-bg);
+  --optic-bg-gradient: var(--optic-parchment-bg-gradient);
+  --optic-surface: var(--optic-parchment-surface);
+  --optic-surface-hover: var(--optic-parchment-surface-hover);
+  --optic-border: var(--optic-parchment-border);
+  --optic-text-primary: var(--optic-parchment-text);
+  --optic-text-secondary: var(--optic-parchment-text-secondary);
+  --optic-text-tertiary: var(--optic-parchment-text-tertiary);
+  --optic-text-muted: var(--optic-parchment-text-muted);
+}
+
+[data-optic-theme="slate"] {
+  --optic-bg: var(--optic-slate-bg);
+  --optic-bg-gradient: var(--optic-slate-bg-gradient);
+  --optic-surface: var(--optic-slate-surface);
+  --optic-surface-hover: var(--optic-slate-surface-hover);
+  --optic-border: var(--optic-slate-border);
+  --optic-text-primary: var(--optic-slate-text);
+  --optic-text-secondary: var(--optic-slate-text-secondary);
+  --optic-text-tertiary: var(--optic-slate-text-tertiary);
+  --optic-text-muted: var(--optic-slate-text-muted);
+}
+
+[data-optic-theme="obsidian"] {
+  --optic-bg: var(--optic-obsidian-bg);
+  --optic-bg-gradient: var(--optic-obsidian-bg-gradient);
+  --optic-surface: var(--optic-obsidian-surface);
+  --optic-surface-hover: var(--optic-obsidian-surface-hover);
+  --optic-border: var(--optic-obsidian-border);
+  --optic-text-primary: var(--optic-obsidian-text);
+  --optic-text-secondary: var(--optic-obsidian-text-secondary);
+  --optic-text-tertiary: var(--optic-obsidian-text-tertiary);
+  --optic-text-muted: var(--optic-obsidian-text-muted);
+  --optic-accent: var(--optic-cyan);
+}
+
+/* ================= 11. 前庭安全与无障碍减弱动态自动退火 (Reduced Motion Annealing) ================= */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --optic-ease-spring: cubic-bezier(0.25, 0.8, 0.25, 1);
+    --optic-ease-spring-soft: cubic-bezier(0.25, 0.8, 0.25, 1);
+    --optic-dur-enter: 200ms;
+    --optic-dur-spacious: 250ms;
+    --optic-dur-portal: 300ms;
+    --optic-stagger-micro: 0ms;
+    --optic-stagger-step: 0ms;
+    --optic-stagger-spacious: 0ms;
+    --optic-stagger-cap: 0ms;
+    --optic-press-scale: 1;
+    --optic-hover-lift: 0px;
+    --optic-tilt-max: 0deg;
+  }
+}
+
+/* ================= 12. 跨工程标准原子排版与三轴基类 (Atomic Utility Classes for 24 Blueprints) ================= */
+.optic-num,
+.optic-odometer {
+  font-family: var(--optic-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.optic-display-title {
+  margin: 0;
+  font-family: var(--optic-font-sans);
+  font-size: var(--optic-font-display);
+  line-height: var(--optic-leading-tight);
+  color: var(--optic-text-primary);
+  text-wrap: balance;
+}
+
+.optic-card-title,
+.optic-slide-title,
+.optic-drawer-title {
+  margin: 0;
+  font-family: var(--optic-font-sans);
+  line-height: var(--optic-leading-snug);
+  color: var(--optic-text-primary);
+  text-wrap: balance;
+}
+
+.optic-body-text {
+  margin: 0;
+  font-family: var(--optic-font-sans);
+  font-size: var(--optic-font-body);
+  line-height: var(--optic-leading-body);
+  color: var(--optic-text-secondary);
+  max-width: var(--optic-measure-cjk);
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.optic-meta-tag {
+  font-family: var(--optic-font-mono);
+  font-size: var(--optic-font-xs);
+  color: var(--optic-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.optic-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--optic-radius-full);
+  background: var(--optic-surface-hover);
+  border: 1px solid var(--optic-border);
+  font-family: var(--optic-font-mono);
+  font-size: var(--optic-font-xs);
+  color: var(--optic-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.optic-mask-y {
+  overflow-y: auto;
+  -webkit-mask-image: var(--optic-mask-y-fade);
+  mask-image: var(--optic-mask-y-fade);
+}
+
+.optic-mask-x {
+  -webkit-mask-image: var(--optic-mask-x-fade);
+  mask-image: var(--optic-mask-x-fade);
+}
+
+/* ================= 13. 现代 CSS OKLCH 渐进增强、高对比度与无障碍焦点工具 (v1.3.0) ================= */
+@supports (color: oklch(0.6 0.2 250)) {
+  :root {
+    --optic-accent: oklch(0.58 0.17 242);
+    --optic-success: oklch(0.64 0.16 162);
+    --optic-warning: oklch(0.75 0.16 74);
+    --optic-danger: oklch(0.62 0.22 25);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --optic-porcelain-border: rgba(15, 23, 42, 0.32);
+    --optic-obsidian-border: rgba(255, 255, 255, 0.36);
+    --optic-focus-ring-width: 3px;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight !important;
+  }
+}
+
+:focus-visible {
+  outline: var(--optic-focus-ring);
+  outline-offset: var(--optic-focus-ring-offset);
+}
+
+.optic-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.optic-skip-link {
+  position: fixed;
+  inset-block-start: -100px;
+  inset-inline-start: var(--optic-space-4);
+  z-index: var(--optic-z-toast);
+  padding: var(--optic-space-2) var(--optic-space-4);
+  background: var(--optic-surface);
+  color: var(--optic-text-primary);
+  border: 1px solid var(--optic-border);
+  border-radius: var(--optic-radius-md);
+}
+
+.optic-skip-link:focus-visible {
+  inset-block-start: var(--optic-space-4);
+}
+
+.optic-privacy-blur {
+  filter: blur(6px);
+  -webkit-user-select: none;
+  user-select: none;
+  transition: filter var(--optic-dur-instant) var(--optic-ease-cinematic);
+}
+
+.optic-privacy-blur:hover,
+.optic-privacy-blur:focus-visible,
+.optic-privacy-blur.is-revealed {
+  filter: blur(0);
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* ================= 14. 组件只读/禁用态语义令牌与打印样式基线 (v1.3.1) ================= */
+:root {
+  --optic-disabled-opacity: 0.40;
+  --optic-readonly-bg: transparent;
+}
+
+@media print {
+  .optic-no-print,
+  nav,
+  aside {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  tr,
+  h1,
+  h2,
+  h3,
+  .optic-card {
+    break-inside: avoid;
+  }
+}
+
